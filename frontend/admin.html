@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin • Flight Manager</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .grid{display:grid;gap:12px}
+    .row{display:flex;gap:8px;flex-wrap:wrap}
+    .card{border:1px solid #ddd;padding:12px;border-radius:12px;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+    input,select,button{padding:8px;border-radius:8px;border:1px solid #ccc}
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:8px;border-bottom:1px solid #eee;text-align:left}
+    .danger{background:#ffecec}
+  </style>
+</head>
+<body>
+  <header class="row">
+    <h2>✈️ Admin – Flight & Booking Management</h2>
+    <button onclick="logout()">Logout</button>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <h3>Add / Update Flight</h3>
+      <div class="row">
+        <input id="id" placeholder="id (for update only)"/>
+        <input id="flight_number" placeholder="flight_number"/>
+        <input id="airline" placeholder="airline"/>
+        <input id="source" placeholder="source"/>
+        <input id="destination" placeholder="destination"/>
+        <input id="departure_time" type="datetime-local" placeholder="departure_time"/>
+        <input id="arrival_time" type="datetime-local" placeholder="arrival_time"/>
+        <input id="price" type="number" step="0.01" placeholder="price"/>
+        <input id="seats_total" type="number" placeholder="seats_total"/>
+        <input id="seats_available" type="number" placeholder="seats_available"/>
+      </div>
+      <div class="row">
+        <button onclick="addFlight()">Add Flight</button>
+        <button onclick="updateFlight()">Update Flight</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>All Flights</h3>
+      <table id="flightsTable">
+        <thead>
+          <tr>
+            <th>id</th><th>flight_number</th><th>airline</th><th>route</th>
+            <th>depart</th><th>arrive</th><th>price</th><th>seats</th><th></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="card danger">
+      <h3>All Bookings (Delete / Undo seats)</h3>
+      <table id="bookingsTable">
+        <thead>
+          <tr>
+            <th>id</th><th>user</th><th>flight</th><th>route</th><th>depart</th><th>seats</th><th>total</th><th></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>
