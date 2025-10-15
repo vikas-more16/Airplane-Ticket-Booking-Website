@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>User Dashboard - Bookings</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="dashboard">
+    <div style="display:flex; justify-content: space-between; align-items:center;">
+      <h2>Your Dashboard - <span id="userName"></span></h2>
+      <button id="logoutBtn" style="max-width: 200px;">Logout</button>
+    </div>
+
+    <h3>Available Flights</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>No.</th><th>Airline</th><th>Route</th><th>Departure</th><th>Arrival</th><th>Price</th><th>Seats</th><th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="flights"></tbody>
+    </table>
+
+    <h3>Your Bookings</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th><th>Flight</th><th>Route</th><th>Departure</th><th>Arrival</th><th>Status</th><th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="bookings"></tbody>
+    </table>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
